@@ -19,7 +19,7 @@ permissions:
 jobs:
   audit:
     name: Style & Audit Formulae
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
@@ -29,6 +29,10 @@ jobs:
 
       - name: Link tap into Homebrew and validate formulae
         run: |
+          if ! command -v brew >/dev/null 2>&1 && [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+
           shopt -s nullglob
           FORMULAE=(Formula/*.rb)
           if [ ${#FORMULAE[@]} -eq 0 ]; then
